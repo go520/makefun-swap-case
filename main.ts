@@ -1,8 +1,10 @@
-import { readdirSync, readFileSync, writeFileSync } from "fs";
-const { MAKEFUN_INPUT_DIR: a = "/input", MAKEFUN_OUTPUT_DIR: b = "/output" } = process.env;
-const n = readdirSync(a)[0], d = readFileSync(a + "/" + n);
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+const inputDir = process.env.MAKEFUN_INPUT_DIR ?? "/input";
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const name = readdirSync(inputDir).find((n) => n.endsWith(".in"))!;
+const d = readFileSync(`${inputDir}/${name}`);
 for (let i = 0; i < d.length; i++) {
   const c = d[i] | 32;
-  if (c > 96 && c < 123) d[i] ^= 32;
+  if (c >= 97 && c <= 122) d[i] ^= 32;
 }
-writeFileSync(b + "/" + n.slice(0, -3) + ".out", d);
+writeFileSync(`${outputDir}/${name.replace(/\.in$/, ".out")}`, d);
