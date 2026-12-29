@@ -1,11 +1,8 @@
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
-
-const name = readdirSync("/input")[0];
-const data = readFileSync("/input/" + name);
-for (let i = 0; i < data.length; i++) {
-  const byte = data[i];
-  if ((byte >= 65 && byte <= 90) || (byte >= 97 && byte <= 122)) {
-    data[i] = byte ^ 32;
-  }
+import { readdirSync, readFileSync, writeFileSync } from "fs";
+const { MAKEFUN_INPUT_DIR: a = "/input", MAKEFUN_OUTPUT_DIR: b = "/output" } = process.env;
+const n = readdirSync(a)[0], d = readFileSync(a + "/" + n);
+for (let i = 0; i < d.length; i++) {
+  const c = d[i] | 32;
+  if (c > 96 && c < 123) d[i] ^= 32;
 }
-writeFileSync("/output/" + name.replace(/\.in$/, ".out"), data);
+writeFileSync(b + "/" + n.slice(0, -3) + ".out", d);
